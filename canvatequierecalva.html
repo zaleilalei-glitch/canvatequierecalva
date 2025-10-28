@@ -1,0 +1,99 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;Hacer Calvo&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family: sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>canvas {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border: 1px solid #ccc;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>height: auto;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>input, label {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;h1&gt;Hacer Calvo a un Hombre&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Subir imagen --&gt;</p>
+<p class="p1">&lt;input type="file" id="imagenInput" accept="image/*"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Selector de color --&gt;</p>
+<p class="p1">&lt;label&gt;Color de la calva: &lt;input type="color" id="colorCalva" value="#f1c27d"&gt;&lt;/label&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Selector de altura --&gt;</p>
+<p class="p1">&lt;label&gt;Altura de la calva (%): &lt;input type="range" id="alturaCalva" min="0" max="50" value="25"&gt;&lt;/label&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;canvas id="canvas"&gt;&lt;/canvas&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">const input = document.getElementById('imagenInput');</p>
+<p class="p1">const canvas = document.getElementById('canvas');</p>
+<p class="p1">const ctx = canvas.getContext('2d');</p>
+<p class="p1">const colorCalvaInput = document.getElementById('colorCalva');</p>
+<p class="p1">const alturaCalvaInput = document.getElementById('alturaCalva');</p>
+<p class="p2"><br></p>
+<p class="p1">let img = null;</p>
+<p class="p2"><br></p>
+<p class="p1">function dibujarCalva() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!img) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Ajusta el canvas al tamaño de la imagen</p>
+<p class="p1"><span class="Apple-converted-space">  </span>canvas.width = img.width;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>canvas.height = img.height;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Dibuja la imagen original</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.drawImage(img, 0, 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Calcula la altura de la calva</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const alturaCalva = img.height * (alturaCalvaInput.value / 100);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Dibuja la calva con el color seleccionado</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillStyle = colorCalvaInput.value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillRect(0, 0, img.width, alturaCalva);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// Cuando se selecciona una imagen</p>
+<p class="p1">input.addEventListener('change', e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const file = e.target.files[0];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!file) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>img = new Image();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>img.onload = dibujarCalva;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>img.src = URL.createObjectURL(file);</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">// Cuando se cambia el color o la altura</p>
+<p class="p1">colorCalvaInput.addEventListener('input', dibujarCalva);</p>
+<p class="p1">alturaCalvaInput.addEventListener('input', dibujarCalva);</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
