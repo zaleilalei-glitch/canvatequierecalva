@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hacer Calvo</title>
+<style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    margin: 20px;
+  }
+  canvas {
+    border: 1px solid #ccc;
+    margin-top: 10px;
+    max-width: 100%;
+    height: auto;
+  }
+  input {
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Hacer Calvo a un Hombre</h1>
+<input type="file" id="imagenInput" accept="image/*">
+<br>
+<canvas id="canvas"></canvas>
+
+<script>
+const input = document.getElementById('imagenInput');
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+input.addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const img = new Image();
+  img.onload = () => {
+    // Ajusta el canvas al tamaño de la imagen
+    canvas.width = img.width;
+    canvas.height = img.height;
+    
+    // Dibuja la imagen original
+    ctx.drawImage(img, 0, 0);
+
+    // Calcula la altura de la calva
+    const alturaCalva = img.height * 0.25;
+    
+    // Color de piel promedio, puedes ajustar según tu foto
+    ctx.fillStyle = '#f1c27d';
+    ctx.fillRect(0, 0, img.width, alturaCalva);
+  };
+  // Esto carga la imagen desde el archivo local
+  img.src = URL.createObjectURL(file);
+});
+</script>
+
+</body>
+</html>
